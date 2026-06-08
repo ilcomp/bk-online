@@ -1,0 +1,92 @@
+/* Регистрация кастомного CSS-свойства */
+@property --progress {
+  syntax: '<percentage>';
+  inherits: true;
+  initial-value: 0%;
+}
+
+.section-author-statistica {
+    padding: 12px;
+}
+
+/* Контейнер для 4-х блоков (адаптивная сетка) */
+.section-author-statistica-totals {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+  gap: 40px;
+  justify-items: center;
+  padding: 20px 0;
+  list-style-type: none;  
+  border-top: 1px solid #ebeef1;
+  border-bottom: 1px solid #ebeef1;
+}
+
+/* Основной контейнер блока (общий для всех) */
+.section-author-statistica-item, .section-author-statistica-total {
+  display: flex;
+  align-items: center;
+  text-transform: uppercase;
+  font-size: 16px;
+  font-weight: 700;
+  color: #1e293b;
+}
+
+.section-author-statistica-item {
+  flex-direction: column;
+}
+
+.section-author-statistica-total {
+  gap: 30px;
+  justify-content: right;
+  margin: 0;
+}
+
+/* Круговой индикатор */
+.section-author-statistica-circle {
+  position: relative;
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 16px;
+  
+  background: conic-gradient(var(--target-color) var(--progress), #e0e0e0 var(--progress));
+  animation: fillProgress 1s ease-out 1s forwards;
+}
+
+.section-author-statistica-circle::before {
+  content: '';
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  right: 4px;
+  bottom: 4px;
+  background: #ffffff;
+  border-radius: 50%;
+  z-index: -1;
+}
+
+.section-author-statistica-circle {
+  position: relative;
+  z-index: 2;
+  font-size: 30px;
+  font-weight: 800;
+  color: #1e293b;
+  line-height: 1;
+}
+
+.section-author-statistica-total > span {
+    font-weight: 700;
+    font-size: 30px;
+    color: #dd5049;
+    margin-bottom: .1rem;
+}
+
+/* Ключевые кадры подтягивают индивидуальное значение из style каждого блока */
+@keyframes fillProgress {
+  to {
+    --progress: var(--target-progress);
+  }
+}

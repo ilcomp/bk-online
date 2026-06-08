@@ -1,0 +1,71 @@
+/* Основной контейнер-ссылка */
+.block-author {
+    display: flex;
+    align-items: center;
+    padding: 16px 24px;
+    background-color: #ffffff;
+    text-decoration: none;
+    gap: 12px;
+    box-sizing: border-box;
+    width: 100%;
+    flex-wrap: wrap;
+}
+
+@media (min-width: 577px) {
+    .block-author {
+        gap: 16px;
+    }
+}
+
+/* Аватарка автора */
+.block-author-avatar {
+    max-width: 60px;
+    border-radius: 50%;
+    object-fit: cover;
+    flex-shrink: 0;
+    aspect-ratio: 1 / 1;
+}
+
+/* Имя автора */
+.block-author-name {
+    font-weight: 700;
+    color: #1e3a8a; /* Сине-черный цвет текста */
+    font-size: 18px;
+}
+
+/* Кастомная галочка верификации после имени */
+.icon-checkmarker::after {
+    content: " ";
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    margin-left: 6px;
+    vertical-align: bottom;
+    background-image: url("../img/seal-check--fill.svg");
+    background-size: contain;
+    background-repeat: no-repeat;
+}
+
+/* Зеленый бейдж «Автор» */
+.block-author-anchor {
+    padding: 3px 8px;
+    text-transform: uppercase;
+
+    font-family: "GoshaSans","Arial",sans-serif;
+    border-radius: 4px;
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: 0;
+    font-size: 14px;
+}
+
+.bg-green {
+    background-color: #11c062;
+    color: #ffffff;
+}
+
+/* Кнопка «Страница автора» */
+.block-author-button {
+    padding: 10px 20px;
+    margin-left: auto;
+}

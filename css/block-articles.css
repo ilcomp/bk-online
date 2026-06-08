@@ -1,0 +1,97 @@
+/* Общие настройки для сетки */
+.articles-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 20px;
+    padding: 20px 0;
+}
+
+/* Карточка статьи */
+.articles-item {
+    display: flex;
+    flex-direction: column;
+    background: #ffffff;
+    border-radius: 4px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+    text-decoration: none;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    height: 100%;
+}
+
+.articles-item:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+/* Изображение */
+.articles-item-image {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 480 / 270;
+    object-fit: cover;
+    display: block;
+}
+
+.articles-item-content {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 100%;
+    padding: 0 12px 13px;
+}
+
+/* Категории (блок под фото) */
+.articles-item-category {
+    font-family: "Montserrat", "Arial", sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: 0;
+    color: #a4a4a4;
+}
+
+.articles-item-category::after {
+    content: "\e914";
+    margin: 0 11px;
+    font-family: 'icomoon';
+    font-size: 5px;
+    color: #15c666;
+}
+
+.articles-item-title {
+    margin-bottom: 19px;
+    font-family: "GoshaSans", "Arial", sans-serif;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.32;
+    letter-spacing: 0;
+    color: #1d2e42;
+    /* Ограничение текста тремя строками */
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+/* Красная кнопка «Подробнее» в самом низу карточки */
+.articles-item-button {
+    padding: 12px;
+    margin-top: auto;
+}
+
+/* Заголовок секции */
+.section__caption {
+    font-size: 24px;
+    font-weight: bold;
+    color: #222222;
+    margin-bottom: 20px;
+}
+
+/* Эффект при наведении на всю карточку */
+.articles-item:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+.articles-item-description:hover {
+  text-decoration: underline;
+  opacity: .6;
+}
